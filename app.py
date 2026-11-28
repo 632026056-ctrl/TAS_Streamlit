@@ -40,7 +40,7 @@ def init_mongodb():
 
 client = init_mongodb()
 if client is not None:
-    db = client["tas_ai_db"]
+    db = client["ta_streamlit_anjelina"]
     iris_col = db["iris_retrain"]
     comment_col = db["public_comments"]
 else:
