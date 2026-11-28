@@ -35,7 +35,8 @@ def init_mongodb():
         client = MongoClient(uri, serverSelectionTimeoutMS=5000)
         client.admin.command('ping')
         return client
-    except Exception:
+    except Exception as e:
+        st.error(f"Error asli: {e}")
         return None
 
 client = init_mongodb()
