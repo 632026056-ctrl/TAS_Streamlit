@@ -24,17 +24,17 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 from sklearn.cluster import KMeans, AgglomerativeClustering
 from sklearn.metrics import silhouette_score
 
+import streamlit as st
 from pymongo import MongoClient
 
-st.set_page_config(page_title="Portal AI & Machine Learning - TAS", page_icon="🤖", layout="wide")
-
 @st.cache_resource
-def init_mongodb():
-    try:
-        uri = st.secrets["MONGODB_URI"]
-        client = MongoClient(uri, serverSelectionTimeoutMS=5000)
-        client.admin.command('ping')
-        return client
+def init_connection():
+    # Mengambil URI langsung dari secrets.toml / Streamlit Cloud Secrets
+    uri = st.secrets["MONGODB_URI"].strip()
+    return MongoClient(uri, serverSelectionTimeoutMS=10000)
+
+client = init_connection()
+db = client["tas_ai_db"]
     except Exception as e:
         st.error(f"Error asli: {e}")
         return None
