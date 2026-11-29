@@ -29,24 +29,24 @@ from pymongo import MongoClient
 
 @st.cache_resource
 def init_connection():
-    # Mengambil URI langsung dari secrets.toml / Streamlit Cloud Secrets
-    uri = st.secrets["MONGODB_URI"].strip()
-    return MongoClient(uri, serverSelectionTimeoutMS=10000)
-
-client = init_connection()
-db = client["tas_ai_db"]
+    try:
+        uri = st.secrets["MONGODB_URI"].strip()
+        client = MongoClient(uri, serverSelectionTimeoutMS=10000)
+        client.admin.command("ping")
+        return client
     except Exception as e:
         st.error(f"Error asli: {e}")
         return None
 
-client = init_mongodb()
+client = init_connection()
 if client is not None:
-    db = client["ta_streamlit_anjelina"]
+    db = client["tas_ai_db"]  # sesuaikan dengan nama database Anda ("tas_ai_db" atau "ta_streamlit_anjelina")
     iris_col = db["iris_retrain"]
     comment_col = db["public_comments"]
 else:
     db = None
-
+    iris_col = None
+    comment_col = None
 @st.cache_data
 def load_sklearn_data(task, name):
     if task == "Regresi":
